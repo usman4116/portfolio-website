@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import useMediaQuery from '../hooks/useMediaQuery'
 
 /**
  * The 3D lattice scene pulls in three.js + @react-three/fiber (~880 kB raw).
@@ -12,22 +13,10 @@ import { lazy, Suspense, useEffect, useState } from 'react'
  */
 const Lattice3D = lazy(() => import('./GridPulse'))
 
-function prefers3D() {
-  if (typeof window === 'undefined') return false
-  // Same condition the scene used to evaluate internally: skip it on touch
-  // devices, narrow viewports, and for prefers-reduced-motion. Deliberately
-  // `!coarse` rather than `fine` — a device that reports neither (some
-  // desktop browsers do) kept the scene before and must keep it now.
-  const isTouch = window.matchMedia('(pointer: coarse)').matches
-  const isSmall = window.innerWidth < 768
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  return !isTouch && !isSmall && !reducedMotion
-}
-
 export default function Background() {
   // Evaluated lazily during the first render: no extra commit, and no
   // setState-inside-effect.
-  const [eligible] = useState(prefers3D)
+  const eligible = useMediaQuery('(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
   const [ready, setReady] = useState(false)
 
   useEffect(() => {

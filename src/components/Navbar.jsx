@@ -44,6 +44,24 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        document.getElementById('menu-toggle')?.focus()
+      }
+    }
+    const media = window.matchMedia('(min-width: 1280px)')
+    const closeOnResize = () => { if (media.matches) setMobileOpen(false) }
+    document.addEventListener('keydown', closeOnEscape)
+    media.addEventListener('change', closeOnResize)
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      media.removeEventListener('change', closeOnResize)
+    }
+  }, [mobileOpen])
+
   return (
     <nav aria-label="Primary" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
       scrolled ? 'bg-[#020202]/60 backdrop-blur-md border-b border-white/5' : ''
@@ -74,7 +92,7 @@ export default function Navbar() {
             </span>
           </motion.a>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon
               const isActive = activeSection === link.href.substring(1)
@@ -104,7 +122,7 @@ export default function Navbar() {
 
           <motion.a
             href="#contact"
-            className="hidden lg:block neon-button px-6 py-2.5 rounded-xl text-sm font-semibold"
+            className="hidden xl:block neon-button px-6 py-2.5 rounded-xl text-sm font-semibold"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-hover
@@ -114,7 +132,8 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="lg:hidden p-2 text-slate-400"
+            id="menu-toggle"
+            className="xl:hidden p-3 text-slate-400"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -137,7 +156,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#020202]/90 backdrop-blur-md border-t border-white/5"
+            className="xl:hidden bg-[#020202]/90 backdrop-blur-md border-t border-white/5"
           >
             <div className="container py-4 space-y-1">
               {navLinks.map((link, i) => {

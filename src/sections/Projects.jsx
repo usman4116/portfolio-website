@@ -132,7 +132,7 @@ export default function Projects() {
     const mm = gsap.matchMedia()
 
     // Desktop: pin the section, page scroll drives the gallery sideways
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const track = trackRef.current
       const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth)
 
@@ -175,7 +175,7 @@ export default function Projects() {
     })
 
     // Mobile: simple stacked rise-in
-    mm.add('(max-width: 767px)', () => {
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray('.proj-card').forEach((card) => {
         gsap.fromTo(
           card,
@@ -210,7 +210,7 @@ export default function Projects() {
       <div className="container relative z-10 mb-8 md:mb-12">
         <p className="section-subtitle">My Work</p>
         <RevealTitle id="projects-heading" title="Selected" accent="Projects." br={false} className="!mb-2" />
-        <p className="hidden md:block text-xs uppercase tracking-[0.25em] text-slate-500 mt-4">
+        <p className="projects-scroll-hint hidden md:block text-xs uppercase tracking-[0.25em] text-slate-500 mt-4">
           Scroll to explore →
         </p>
       </div>
@@ -219,7 +219,7 @@ export default function Projects() {
       <div className="relative z-10 [perspective:1400px]">
         <div
           ref={trackRef}
-          className="flex flex-col md:flex-row gap-6 md:gap-8 px-[clamp(16px,4vw,24px)] md:px-[max(calc((100vw-1280px)/2+24px),24px)] w-full md:w-max will-change-transform"
+          className="projects-track flex flex-col md:flex-row gap-6 md:gap-8 px-[clamp(16px,4vw,24px)] md:px-[max(calc((100vw-1280px)/2+24px),24px)] w-full md:w-max will-change-transform"
         >
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
@@ -241,7 +241,7 @@ export default function Projects() {
         </div>
 
         {/* Scrub progress rail (desktop) */}
-        <div className="hidden md:block container mt-10">
+        <div className="projects-progress hidden md:block container mt-10">
           <div className="h-px bg-white/10 relative overflow-hidden">
             <div
               ref={progressRef}

@@ -77,7 +77,7 @@ export default function AIAssistant() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
-            className="fixed bottom-24 sm:bottom-28 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] max-w-sm glass rounded-2xl overflow-hidden shadow-2xl"
+            className="assistant-panel fixed bottom-24 sm:bottom-28 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] max-w-sm glass rounded-2xl overflow-hidden shadow-2xl"
           >
             <div className="bg-white/5 border-b border-white/10 px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -91,14 +91,14 @@ export default function AIAssistant() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-11 h-11 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
                 aria-label="Close AI assistant"
               >
                 <FiX />
               </button>
             </div>
 
-            <div className="h-64 sm:h-72 overflow-y-auto p-4 space-y-3 thin-scrollbar">
+            <div className="assistant-messages h-64 sm:h-72 overflow-y-auto p-4 space-y-3 thin-scrollbar">
               {messages.map((msg, i) => (
                 <motion.div
                   key={i}
@@ -138,6 +138,7 @@ export default function AIAssistant() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  aria-label="Your question"
                   placeholder="Ask me anything..."
                   className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-white/40 focus:outline-none transition-colors placeholder-slate-600"
                   data-hover

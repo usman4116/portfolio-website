@@ -349,3 +349,62 @@
     text-shadow: 0 0 20px rgba(255,255,255,0.5);
   }
 }
+/* Device adaptations: retain the original monochrome design. */
+img { max-width: 100%; }
+button, a, input, textarea { touch-action: manipulation; }
+#mobile-menu {
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.assistant-panel {
+  max-height: calc(100vh - 120px - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.assistant-panel > div { flex-shrink: 0; }
+.assistant-panel .assistant-messages { flex: 1 1 240px; min-height: 64px; }
+/* Stacked cards are also the fallback for short screens, touch tablets,
+   zoomed layouts and reduced motion. Keep this query in sync with Projects.jsx. */
+@media not all and (min-width: 1024px) and (min-height: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #projects { height: auto; min-height: 0; padding-block: 80px; }
+  #projects .projects-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 24px);
+  }
+  #projects .proj-card { width: 100%; min-width: 0; min-height: 0; }
+  #projects .projects-progress, #projects .projects-scroll-hint { display: none; }
+}
+@media (max-width: 767px) {
+  #projects .projects-track { grid-template-columns: minmax(0, 1fr); }
+  .hero-stats { position: relative; margin-top: 2rem; }
+  .hero-stats > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .hero-stats > div > div:last-child { grid-column: 1 / -1; }
+  #hero { min-height: 100svh; }
+  #hero .hero-card { padding: 24px 20px; }
+  #hero-heading { font-size: clamp(1.9rem, 8.5vw, 3rem); line-height: 1.05; }
+  #experience .tl-dot { left: 16px; }
+  #experience .tl-card { margin-left: 0; padding: 24px 20px; }
+  #experience h3 { overflow-wrap: anywhere; }
+  h2[id] { font-size: clamp(1.8rem, 7.7vw, 3rem); }
+  input, textarea { font-size: 16px !important; }
+  #about .about-col-right > div { padding-inline: 24px; }
+}
+@media (pointer: coarse) {
+  .glass:hover { transform: none; }
+  button { min-width: 44px; min-height: 44px; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #hero { padding-top: 16px; }
+  #hero .hero-card { transform: none; }
+  section.min-h-screen { min-height: auto; }
+}

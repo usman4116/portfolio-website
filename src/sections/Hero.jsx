@@ -1,3 +1,4 @@
+import useMediaQuery from '../hooks/useMediaQuery'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 function HeroStat({ icon: Icon, value, label, subtext }) {
@@ -37,6 +38,7 @@ const item = {
 }
 
 export default function Hero() {
+  const animateExit = useMediaQuery('(min-width: 1024px) and (min-height: 800px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
   const { scrollY } = useScroll()
   const scale = useTransform(scrollY, [0, 500], [1, 0.75])
   const opacity = useTransform(scrollY, [0, 400], [1, 0])
@@ -50,11 +52,11 @@ export default function Hero() {
       {/* Hero Content */}
       <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center pt-24 lg:pt-20 [perspective:1200px]">
         <motion.div
-          className="glass rounded-[2rem] p-6 sm:p-8 md:p-12 w-full bg-black/50 border border-white/10 shadow-2xl origin-center will-change-transform"
+          className="hero-card glass rounded-[2rem] p-6 sm:p-8 md:p-12 w-full bg-black/50 border border-white/10 shadow-2xl origin-center will-change-transform"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: 'easeOut' }}
-          style={{ scale, opacity, rotateX, y: cardY, transformStyle: 'preserve-3d' }}
+          style={animateExit ? { scale, opacity, rotateX, y: cardY, transformStyle: 'preserve-3d' } : undefined}
         >
           <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
             
