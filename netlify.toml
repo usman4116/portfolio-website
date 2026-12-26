@@ -8,13 +8,12 @@
   command = "npm run build"
   publish = "dist"
 
-# NOTE: there is deliberately NO SPA catch-all redirect here.
-#
-# A `/*  /index.html  200` rule would make every non-existent URL return the
-# home page with a 200 status, which search engines treat as a soft 404 and
-# can index as duplicate content. Because this is a single-page site with no
-# client-side router, unmatched paths should genuinely 404 — Netlify serves
-# public/404.html with a real 404 status automatically.
+# The build emits a static document for each canonical route.
+[build.processing.html]
+  pretty_urls = true
+
+[context.production.environment]
+  SITE_ORIGIN = "https://www.usmanfarhan.com"
 
 # Vite emits content-hashed filenames under /assets, so these are immutable.
 [[headers]]

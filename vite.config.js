@@ -1,15 +1,35 @@
+import { readFile } from 'node:fs/promises'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { aliases, getPage } from './src/data/site.js'
+import { metadata } from './scripts/metadata.mjs'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-
-  // The site is a single page with in-page hash anchors — it has no client
-  // router, so it needs no catch-all rewrite. Vite's default SPA fallback
-  // would answer every unknown path with index.html and a 200, which is a
-  // soft 404: Google indexes junk URLs and reports "duplicate without
-  // canonical". 'mpa' turns the fallback off so dev and preview 404 the way
-  // Netlify does (netlify.toml deliberately defines no SPA redirect either).
   appType: 'mpa',
+  plugins: [
+    react(),
+    {
+      name: 'portfolio-dev-pages',
+      configureServer(server) {
+        server.middlewares.use(async (request, response, next) => {
+          const pathname = new URL(request.url, 'http://localhost').pathname
+          const redirect = aliases[pathname.replace(/\/?$/, '/')]
+          if (redirect) {
+            response.writeHead(301, { Location: redirect })
+            return response.end()
+          }
+          const page = getPage(pathname)
+          if (!page || !['GET', 'HEAD'].includes(request.method)) return next()
+          try {
+            const shell = await readFile(new URL('./index.html', import.meta.url), 'utf8')
+            const html = await server.transformIndexHtml(pathname, shell.replace('<!-- head -->', () => metadata(page)))
+            response.setHeader('Content-Type', 'text/html; charset=utf-8')
+            response.end(request.method === 'HEAD' ? undefined : html)
+          } catch (error) {
+            next(error)
+          }
+        })
+      },
+    },
+  ],
 })

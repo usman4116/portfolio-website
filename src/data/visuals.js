@@ -1,0 +1,21 @@
+// The diagram captions separate documented workflow illustrations from UI captures.
+export const visuals = {
+  'pm25-forecasts': { kind: 'chart', colors: ['#edf0e9', '#96ac9c'], note: 'Next-day category agreement in the manuscript’s seven-city audit.' },
+  'pandas-analytica-cli': { kind: 'terminal', colors: ['#9caebb', '#394e61'], note: 'Actual CLI output captured with a synthetic CSV.' },
+  'green-digital-pos': { colors: ['#bde3c9', '#4d8a75'], title: 'Retail analytics', steps: ['Cashier & mobile', 'Sales records', 'Basket & sales analysis'], note: 'Illustration of the proposed architecture.' },
+  'aethersync-ide': { kind: 'image', src: '/projects/aethersync-workspace.webp', alt: 'AetherSync desktop workspace showing explorer, editor, terminal, and AI assistant', colors: ['#caa278', '#534439'], note: 'Workspace capture from the AetherSync product preview.' },
+  'purple-ai': {"kind": "image", "src": "/projects/purple-ai.webp", "alt": "The Purple AI public landing page", "colors": ["#cab8eb", "#7b6697"], "note": "Screenshot of the live Purple AI landing page. Chat access requires sign-in."},
+  'umt-student-portal': { colors: ['#e0c189', '#ae7363'], title: 'A student’s dashboard', steps: ['Courses', 'Attendance', 'Assignments'], note: 'Illustration of views in the portal prototype.' },
+  'harvest-max-ai': { colors: ['#cad7a5', '#788b60'], title: 'Crop monitoring', steps: ['Monitor trends', 'Inspect soil', 'Review pest analysis'], note: 'Illustration of screens in the React prototype.' },
+  'folio-notebook': { kind: 'image', src: '/projects/folio.webp', alt: 'Folio editor showing typed notes on ruled paper', colors: ['#c1cae8', '#7182a9'], note: 'Text mode screenshot from the Folio repository.' },
+  'pdf-toolkit': {"kind": "image", "src": "/projects/pdf-toolkit.webp", "alt": "The PDFToolkit homepage and its tool directory", "colors": ["#e6a19b", "#855254"], "note": "Screenshot of the public PDFToolkit homepage."},
+  'hostel-management': {"kind": "image", "src": "/projects/hostel-management.webp", "alt": "The University Girls Hostel public sign-in page", "colors": ["#a7c8d8", "#567b97"], "note": "Screenshot of the public sign-in page. Internal records require a login."},
+  'hostel-erp': {"kind": "image", "src": "/projects/hostel-erp.webp", "alt": "The Hostel ERP public sign-in screen", "colors": ["#a2c1b5", "#547563"], "note": "Screenshot of the public sign-in page. Internal records require a login."},
+  'aethersync-auth': {"kind": "image", "src": "/projects/aethersync-auth.webp", "alt": "The public AetherSync Desktop authentication portal", "colors": ["#ead1a9", "#957862"], "note": "Screenshot of the authentication portal’s public entry screen."},
+  'pervaiz-medical-group': {"kind": "image", "src": "/projects/pervaiz-medical-group.webp", "alt": "Pervaiz Medical Group’s public healthcare website", "colors": ["#d2c5b7", "#8c7771"], "note": "Screenshot of the public practice website."},
+  'ali-jan-portfolio': {"kind": "image", "src": "/projects/ali-jan-portfolio.webp", "alt": "Ali Jan portfolio homepage with a civil engineering site photo", "colors": ["#c6bd9e", "#746b55"], "note": "Screenshot of the public Ali Jan portfolio."},
+  'aethersync-technology': {"kind": "image", "src": "/projects/aethersync-technology.webp", "alt": "The Aethersync Technology Solutions service website", "colors": ["#d7d2a9", "#777451"], "note": "Screenshot of the public Aethersync Technology Solutions site."},
+  aventrixx: {"kind": "image", "src": "/projects/aventrixx.webp", "alt": "Aventrixx studio homepage with a dark animated landscape and headline", "colors": ["#c6e194", "#4f6242"], "note": "Screenshot of the public Aventrixx studio site."},
+  'open-erp': {"kind": "image", "src": "/projects/open-erp.webp", "alt": "OpenERP product homepage with a diagram of connected ERP modules", "colors": ["#ded8bc", "#658472"], "note": "Screenshot of the public OpenERP product site."},
+  'lahore-canal-drive': {"kind": "image", "src": "/projects/lahore-canal-drive.webp", "alt": "Title screen of the Lahore Canal Road browser driving vignette", "colors": ["#dec6a7", "#75654e"], "note": "Screenshot of the public scene’s launch screen."},
+}
